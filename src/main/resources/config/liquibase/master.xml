@@ -33,4 +33,5 @@
     <include file="config/liquibase/changelog/20261116260000_rivya_remove_counts.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20261220000001_product_image_fk_cascade.xml" relativeToChangelogFile="false"/>
 </databaseChangeLog>

@@ -27,38 +27,43 @@ public class Enquiry implements Serializable {
     @Column(name = "id")
     private Long id;
 
-    @NotNull
-    @Size(max = 120)
+    @NotBlank(message = "Name is required")
+    @Size(min = 2, max = 100, message = "Name must be 2 to 100 characters")
+    @Pattern(regexp = "^[A-Za-z .']+$", message = "Name can contain only letters, spaces, . and '")
     @Column(name = "name", length = 120, nullable = false)
     private String name;
 
-    @Size(max = 160)
+    @NotBlank(message = "Company is required")
+    @Size(max = 150, message = "Company can be at most 150 characters")
     @Column(name = "company", length = 160)
     private String company;
 
-    @NotNull
-    @Size(max = 190)
+    @NotBlank(message = "Email is required")
+    @Email(message = "Enter a valid email address")
+    @Size(max = 190, message = "Email can be at most 190 characters")
     @Column(name = "email", length = 190, nullable = false)
     private String email;
 
-    @NotNull
-    @Size(max = 25)
+    @NotBlank(message = "Mobile is required")
+    @Pattern(regexp = "^[6-9][0-9]{9}$", message = "Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9")
     @Column(name = "mobile", length = 25, nullable = false)
     private String mobile;
 
-    @Size(max = 160)
+    @NotBlank(message = "Service required is required")
+    @Size(max = 150, message = "Service required can be at most 150 characters")
     @Column(name = "service_required", length = 160)
     private String serviceRequired;
 
-    @JdbcTypeCode(SqlTypes.LONG32VARCHAR)
-    @Column(name = "message", nullable = false)
+    @NotBlank(message = "Message is required")
+    @Size(max = 2000, message = "Message can be at most 2000 characters")
+    @Column(name = "message", columnDefinition = "text", nullable = false)
     private String message;
 
     @Size(max = 255)
     @Column(name = "source_page", length = 255)
     private String sourcePage;
 
-    @NotNull
+    @NotNull(message = "Consent is required")
     @Column(name = "consent_at", nullable = false)
     private Instant consentAt;
 
@@ -71,8 +76,7 @@ public class Enquiry implements Serializable {
     @Column(name = "status", nullable = false)
     private EnquiryStatus status;
 
-    @JdbcTypeCode(SqlTypes.LONG32VARCHAR)
-    @Column(name = "notes")
+    @Column(name = "notes", columnDefinition = "text")
     private String notes;
 
     @Column(name = "email_sent")

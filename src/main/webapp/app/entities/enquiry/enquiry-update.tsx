@@ -69,6 +69,7 @@ export const EnquiryUpdate = () => {
   const defaultValues = () =>
     isNew
       ? {
+          status: 'NEW',
           consentAt: displayDefaultDateTime(),
           createdAt: displayDefaultDateTime(),
         }
@@ -103,8 +104,11 @@ export const EnquiryUpdate = () => {
                 data-cy="name"
                 type="text"
                 validate={{
-                  required: { value: true, message: 'This field is required.' },
-                  maxLength: { value: 120, message: 'This field cannot be longer than 120 characters.' },
+                  required: { value: true, message: 'Name is required.' },
+                  minLength: { value: 2, message: 'Name must be at least 2 characters.' },
+                  maxLength: { value: 100, message: 'Name cannot be longer than 100 characters.' },
+                  pattern: { value: /^[A-Za-z .']+$/, message: "Name can contain only letters, spaces, . and '" },
+                  validate: v => (v && v.trim().length > 0) || 'Name is required.',
                 }}
               />
               <ValidatedField
@@ -114,7 +118,9 @@ export const EnquiryUpdate = () => {
                 data-cy="company"
                 type="text"
                 validate={{
-                  maxLength: { value: 160, message: 'This field cannot be longer than 160 characters.' },
+                  required: { value: true, message: 'Company is required.' },
+                  maxLength: { value: 150, message: 'Company cannot be longer than 150 characters.' },
+                  validate: v => (v && v.trim().length > 0) || 'Company is required.',
                 }}
               />
               <ValidatedField
@@ -122,10 +128,11 @@ export const EnquiryUpdate = () => {
                 id="enquiry-email"
                 name="email"
                 data-cy="email"
-                type="text"
+                type="email"
                 validate={{
-                  required: { value: true, message: 'This field is required.' },
-                  maxLength: { value: 190, message: 'This field cannot be longer than 190 characters.' },
+                  required: { value: true, message: 'Email is required.' },
+                  maxLength: { value: 190, message: 'Email cannot be longer than 190 characters.' },
+                  pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Enter a valid email address.' },
                 }}
               />
               <ValidatedField
@@ -133,10 +140,16 @@ export const EnquiryUpdate = () => {
                 id="enquiry-mobile"
                 name="mobile"
                 data-cy="mobile"
-                type="text"
+                type="tel"
+                inputMode="numeric"
+                maxLength={10}
+                placeholder="10-digit mobile, e.g. 9876543210"
+                onInput={e => {
+                  e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '').slice(0, 10);
+                }}
                 validate={{
-                  required: { value: true, message: 'This field is required.' },
-                  maxLength: { value: 25, message: 'This field cannot be longer than 25 characters.' },
+                  required: { value: true, message: 'Mobile is required.' },
+                  pattern: { value: /^[6-9][0-9]{9}$/, message: 'Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.' },
                 }}
               />
               <ValidatedField
@@ -146,7 +159,9 @@ export const EnquiryUpdate = () => {
                 data-cy="serviceRequired"
                 type="text"
                 validate={{
-                  maxLength: { value: 160, message: 'This field cannot be longer than 160 characters.' },
+                  required: { value: true, message: 'Service required is required.' },
+                  maxLength: { value: 150, message: 'Service required cannot be longer than 150 characters.' },
+                  validate: v => (v && v.trim().length > 0) || 'Service required is required.',
                 }}
               />
               <ValidatedField
@@ -156,7 +171,9 @@ export const EnquiryUpdate = () => {
                 data-cy="message"
                 type="textarea"
                 validate={{
-                  required: { value: true, message: 'This field is required.' },
+                  required: { value: true, message: 'Message is required.' },
+                  maxLength: { value: 2000, message: 'Message cannot be longer than 2000 characters.' },
+                  validate: v => (v && v.trim().length > 0) || 'Message is required.',
                 }}
               />
               <ValidatedField
@@ -190,7 +207,19 @@ export const EnquiryUpdate = () => {
                   maxLength: { value: 64, message: 'This field cannot be longer than 64 characters.' },
                 }}
               />
-              <ValidatedField label="Status" id="enquiry-status" name="status" data-cy="status" type="select">
+              <ValidatedField
+                label="Status"
+                id="enquiry-status"
+                name="status"
+                data-cy="status"
+                type="select"
+                validate={{
+                  required: { value: true, message: 'Please select a status.' },
+                }}
+              >
+                <option value="" key="0">
+                  -- Select a status --
+                </option>
                 {enquiryStatusValues.map(enquiryStatus => (
                   <option value={enquiryStatus} key={enquiryStatus}>
                     {enquiryStatus}

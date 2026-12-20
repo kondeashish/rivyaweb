@@ -17,31 +17,36 @@ public class EnquiryDTO implements Serializable {
 
     private Long id;
 
-    @NotNull
-    @Size(max = 120)
+    @NotBlank(message = "Name is required")
+    @Size(min = 2, max = 100, message = "Name must be 2 to 100 characters")
+    @Pattern(regexp = "^[A-Za-z .']+$", message = "Name can contain only letters, spaces, . and '")
     private String name;
 
-    @Size(max = 160)
+    @Size(max = 150, message = "Company can be at most 150 characters")
     private String company;
 
-    @NotNull
-    @Size(max = 190)
+    @NotBlank(message = "Email is required")
+    @Email(message = "Enter a valid email address")
+    @Size(max = 190, message = "Email can be at most 190 characters")
     private String email;
 
-    @NotNull
-    @Size(max = 25)
+    @NotBlank(message = "Mobile is required")
+    @Pattern(regexp = "^(\\+91)?[6-9][0-9]{9}$", message = "Enter a valid 10-digit Indian mobile number")
     private String mobile;
 
-    @Size(max = 160)
+    @NotBlank(message = "Service required is required")
+    @Size(max = 150, message = "Service required can be at most 150 characters")
     private String serviceRequired;
 
+    @NotBlank(message = "Message is required")
+    @Size(max = 2000, message = "Message can be at most 2000 characters")
     @Lob
     private String message;
 
     @Size(max = 255)
     private String sourcePage;
 
-    @NotNull
+    @NotNull(message = "Consent is required")
     private Instant consentAt;
 
     @Size(max = 64)

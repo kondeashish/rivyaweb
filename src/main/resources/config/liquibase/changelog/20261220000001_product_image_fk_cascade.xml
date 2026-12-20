@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Deleting a product also deletes its product images -->
+    <changeSet id="20261220000001-1" author="rivya">
+        <dropForeignKeyConstraint
+            baseTableName="product_image"
+            constraintName="fk_product_image__product_id"/>
+
+        <addForeignKeyConstraint
+            baseColumnNames="product_id"
+            baseTableName="product_image"
+            constraintName="fk_product_image__product_id"
+            referencedColumnNames="id"
+            referencedTableName="product"
+            onDelete="CASCADE"/>
+    </changeSet>
+</databaseChangeLog>

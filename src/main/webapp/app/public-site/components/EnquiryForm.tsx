@@ -14,14 +14,20 @@ interface Props {
 type Fields = { name: string; company: string; email: string; mobile: string; serviceRequired: string; message: string; consent: boolean };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const MOBILE = /^\+?[0-9][0-9\s\-()]{6,18}$/;
+const MOBILE = /^[6-9][0-9]{9}$/;
+const NAME = /^[A-Za-z .']+$/;
 
 const validate = (f: Fields): Record<string, string> => {
   const e: Record<string, string> = {};
-  if (!f.name.trim()) e.name = 'Enter your name.';
+  const name = f.name.trim();
+  if (!name) e.name = 'Enter your name.';
+  else if (name.length < 2) e.name = 'Name must be at least 2 characters.';
+  else if (!NAME.test(name)) e.name = "Name can contain only letters, spaces, . and '";
+  if (!f.company.trim()) e.company = 'Enter your company name.';
   if (!EMAIL.test(f.email.trim())) e.email = 'Enter a valid email address, like name@example.com.';
   if (!f.mobile.trim()) e.mobile = 'Enter your mobile number.';
-  else if (!MOBILE.test(f.mobile.trim())) e.mobile = 'Enter a valid mobile number, using digits and an optional + country code.';
+  else if (!MOBILE.test(f.mobile.trim())) e.mobile = 'Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.';
+  if (!f.serviceRequired) e.serviceRequired = 'Please select a service or product.';
   if (!f.message.trim()) e.message = 'Tell us briefly about your requirement.';
   if (!f.consent) e.consent = 'Please tick this box to agree before sending.';
   return e;
@@ -137,7 +143,7 @@ export const EnquiryForm = ({ heading, sourcePage, defaultService = '', productI
             id="enq-name"
             type="text"
             required
-            maxLength={120}
+            maxLength={100}
             autoComplete="name"
             value={f.name}
             onChange={set('name')}
@@ -147,8 +153,24 @@ export const EnquiryForm = ({ heading, sourcePage, defaultService = '', productI
           {err('name')}
         </div>
         <div className="field">
-          <label htmlFor="enq-company">Company</label>
-          <input id="enq-company" type="text" maxLength={160} autoComplete="organization" value={f.company} onChange={set('company')} />
+          <label htmlFor="enq-company">
+            Company{' '}
+            <span className="req" aria-hidden="true">
+              *
+            </span>
+          </label>
+          <input
+            id="enq-company"
+            type="text"
+            required
+            maxLength={150}
+            autoComplete="organization"
+            value={f.company}
+            onChange={set('company')}
+            aria-invalid={!!errors.company || undefined}
+            aria-describedby={describe('company')}
+          />
+          {err('company')}
         </div>
         <div className="field">
           <label htmlFor="enq-email">
@@ -180,19 +202,37 @@ export const EnquiryForm = ({ heading, sourcePage, defaultService = '', productI
           <input
             id="enq-mobile"
             type="tel"
+            inputMode="numeric"
             required
-            maxLength={25}
-            autoComplete="tel"
+            maxLength={10}
+            autoComplete="tel-national"
+            placeholder="10-digit mobile number"
             value={f.mobile}
-            onChange={set('mobile')}
+            onChange={e => {
+              const v = e.target.value.replace(/\D/g, '').slice(0, 10);
+              setF(prev => ({ ...prev, mobile: v }));
+              if (errors.mobile) setErrors(prev => ({ ...prev, mobile: '' }));
+            }}
             aria-invalid={!!errors.mobile || undefined}
             aria-describedby={describe('mobile')}
           />
           {err('mobile')}
         </div>
         <div className="field field-full">
-          <label htmlFor="enq-serviceRequired">Service required</label>
-          <select id="enq-serviceRequired" value={f.serviceRequired} onChange={set('serviceRequired')}>
+          <label htmlFor="enq-serviceRequired">
+            Service required{' '}
+            <span className="req" aria-hidden="true">
+              *
+            </span>
+          </label>
+          <select
+            id="enq-serviceRequired"
+            required
+            value={f.serviceRequired}
+            onChange={set('serviceRequired')}
+            aria-invalid={!!errors.serviceRequired || undefined}
+            aria-describedby={describe('serviceRequired')}
+          >
             <option value="">Select a service or product</option>
             <optgroup label="Services">
               {(site?.services ?? []).map(s => (
@@ -210,6 +250,7 @@ export const EnquiryForm = ({ heading, sourcePage, defaultService = '', productI
             </optgroup>
             <option value="Other">Other</option>
           </select>
+          {err('serviceRequired')}
         </div>
         <div className="field field-full">
           <label htmlFor="enq-message">
@@ -221,7 +262,7 @@ export const EnquiryForm = ({ heading, sourcePage, defaultService = '', productI
           <textarea
             id="enq-message"
             required
-            maxLength={3000}
+            maxLength={2000}
             rows={5}
             value={f.message}
             onChange={set('message')}
