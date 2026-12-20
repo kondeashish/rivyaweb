@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!-- Registered office address in Kalyan, Maharashtra, with the matching Google Map and court city for the policies. -->
+    <changeSet id="20261116250000-1" author="rivya">
+        <update tableName="site_setting">
+            <column name="setting_value" value="401, Lily Flower Valley Complex, Kalyan, Maharashtra 421301, India"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <where>setting_key = 'address'</where>
+        </update>
+        <update tableName="site_setting">
+            <column name="setting_value" value="https://www.google.com/maps?q=Lily+Flower+Valley+Complex,+Kalyan,+Maharashtra+421301&amp;output=embed"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <where>setting_key = 'map_embed_url'</where>
+        </update>
+        <update tableName="site_setting">
+            <column name="setting_value" value="https://www.google.com/maps/search/?api=1&amp;query=Lily+Flower+Valley+Complex,+Kalyan,+Maharashtra+421301"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <where>setting_key = 'map_link'</where>
+        </update>
+        <update tableName="site_setting">
+            <column name="setting_value" value="Kalyan"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <where>setting_key = 'jurisdiction_city'</where>
+        </update>
+    </changeSet>
+</databaseChangeLog>

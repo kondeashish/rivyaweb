@@ -1,0 +1,47 @@
+{
+  "annotations": {
+    "changelogDate": "20261111163424"
+  },
+  "applications": ["rivyaweb"],
+  "documentation": "Key/value website settings: company details, contact info, home page text, SEO, social links.",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "settingKey",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "maxlength", "pattern"],
+      "fieldValidateRulesMaxlength": "80",
+      "fieldValidateRulesPattern": "^[a-z0-9_]+$"
+    },
+    {
+      "fieldName": "settingValue",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "groupName",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "40"
+    },
+    {
+      "fieldName": "label",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "120"
+    },
+    {
+      "fieldName": "sortOrder",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "updatedAt",
+      "fieldType": "Instant"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "SiteSetting",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

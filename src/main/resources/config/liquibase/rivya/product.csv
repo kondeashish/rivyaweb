@@ -1,0 +1,28 @@
+"id";"name";"slug";"tagline";"category";"summary";"body";"features";"benefits";"icon";"meta_description";"featured";"published";"sample_content";"sort_order";"updated_at"
+"1";"Rivya e-Office";"rivya-e-office";"Paperless file movement and approvals for offices";"Workflow and file management";"Digitise files, notes and approvals so work moves faster with full tracking and accountability.";"Rivya e-Office replaces physical file movement with a secure digital workflow. Staff create, forward and approve files online, while managers see exactly where every file is and how long it has been pending.";"Digital file creation, noting and forwarding
+Configurable approval workflows
+File tracking with pendency reports
+Document upload with version history
+Role-based access and audit trail
+Dashboards for management review";"Faster decisions and reduced pendency
+Complete transparency and accountability
+Less paper, printing and storage cost
+Work from any location securely";"doc";"Digitise files, notes and approvals so work moves faster with full tracking and accountability.";"true";"true";"true";"1";"2026-11-11T09:00:00"
+"2";"Rivya ERP Lite";"rivya-erp-lite";"Inventory, billing and operations in one simple system";"Business management";"An easy-to-use ERP for growing businesses to manage inventory, purchases, sales and reports.";"Rivya ERP Lite brings your day-to-day operations into one place. Track stock across locations, raise purchase orders and invoices, and get real-time reports, without the complexity of large ERP systems.";"Inventory and multi-location stock
+Purchase and sales management
+Invoicing and payment tracking
+Customer and supplier records
+Real-time reports and dashboards
+User roles and permissions";"One source of truth for operations
+Fewer errors than manual registers
+Better stock control and cash flow
+Quick to learn and deploy";"chart";"An easy-to-use ERP for growing businesses to manage inventory, purchases, sales and reports.";"true";"true";"true";"2";"2026-11-11T09:00:00"
+"3";"Rivya HelpDesk";"rivya-helpdesk";"Ticketing and service management for support teams";"Service management";"Log, assign and resolve support requests on time, with SLA tracking and clear reports.";"Rivya HelpDesk gives your support team a single place to manage requests from email, phone and web. Tickets are routed automatically, deadlines are tracked, and managers get clear reports on performance.";"Multi-channel ticket logging
+Automatic assignment and escalation
+SLA tracking and alerts
+Knowledge base for common issues
+Asset and AMC records
+Performance and SLA reports";"Faster resolution and happier users
+No request gets lost
+Measurable service levels
+Insight to improve your services";"ops";"Log, assign and resolve support requests on time, with SLA tracking and clear reports.";"true";"true";"true";"3";"2026-11-11T09:00:00"

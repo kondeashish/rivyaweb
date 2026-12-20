@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!-- Founding year is 2025 (badge "Since 2025" and the About story). Runs once; safe if already changed in the CMS. -->
+    <changeSet id="20261116210000-1" author="rivya">
+        <update tableName="site_setting">
+            <column name="setting_value" value="2025"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <where>setting_key = 'since_year'</where>
+        </update>
+        <update tableName="site_setting">
+            <column name="setting_value" valueComputed="REPLACE(setting_value, 'Since 2018', 'Since 2025')"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <where>setting_key = 'about_intro'</where>
+        </update>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,167 @@
+"id";"title";"slug";"meta_description";"body";"kind";"published";"sort_order";"updated_at"
+"1";"Privacy Policy";"privacy-policy";"How {{company_name}} collects, uses and protects personal data under the Digital Personal Data Protection Act, 2023.";"> **Summary.** We collect only the details you choose to send us through our enquiry forms, and use them only to respond to you. We do not sell your data, and we do not use advertising or tracking cookies unless you allow them.
+
+## 1. Who we are
+This website is operated by {{company_name}} (LLPIN {{llpin}}), {{address}} (""we"", ""us"", ""our""). For the purposes of the Digital Personal Data Protection Act, 2023 (""DPDP Act"") and the Digital Personal Data Protection Rules, 2025, we are the Data Fiduciary for personal data collected through this website.
+
+## 2. Personal data we collect
+You can browse this website without telling us who you are. We collect personal data only in these cases:
+- **Enquiry and contact forms:** your name, email address, mobile number, company name, the service or product you are interested in, and your message.
+- **Server logs:** our hosting provider records technical information such as IP address, browser type, pages requested and the time of the request, to keep the website secure.
+- **Your choices on this website:** your cookie preference and, if you use them, your text size and contrast settings. See our [Cookie Policy](/cookie-policy).
+
+## 3. Why we use it
+| Data | Purpose | Basis |
+| --- | --- | --- |
+| Enquiry details | To respond to your enquiry and discuss your requirement | Your consent, given on the form |
+| Server logs | Security, preventing misuse, fixing faults | Legitimate use for the security of the website |
+| Cookie and display preferences | Remembering choices you made on this website | Strictly necessary for the feature you requested |
+| Analytics (only if you allow it) | Understanding how visitors use the website, in aggregate | Your consent, through cookie settings |
+
+We do not use your personal data for automated decision-making, and we do not sell or rent it.
+
+## 4. How we store it and for how long
+Enquiries are stored in our secure database and sent to our business email so our team can reply. We keep enquiries for as long as needed to respond and follow up, and delete them within 12 months of our last communication with you, unless a longer period is required by law or you become a client. We store only a one-way, anonymised form of your IP address with an enquiry, to prevent spam.
+
+## 5. Who we share it with
+We share personal data only with service providers who help us run this website and our email (such as our hosting, database and email providers), and only as needed for that purpose. We may disclose data where required by law or by order of a competent authority.
+
+## 6. How we protect it
+This website uses an encrypted (HTTPS) connection. Access to enquiries is limited to authorised staff with individual, password-protected accounts, and all access is logged. We apply reasonable security safeguards to protect personal data against unauthorised access, loss or misuse.
+
+## 7. Your rights
+Under the DPDP Act you have the right to:
+- obtain a summary of the personal data we hold about you and how we use it;
+- ask us to correct, complete, update or erase your personal data;
+- withdraw your consent at any time — this is as easy as giving consent, and does not affect processing before withdrawal;
+- have your grievance addressed by us; and
+- nominate another person to exercise these rights on your behalf in the event of death or incapacity.
+
+To exercise these rights, email our Grievance Officer. To change your cookie choice, use **Cookie settings** at the bottom of any page.
+
+## 8. Grievance Officer
+{{grievance_name}}
+{{company_name}}, {{address}}
+Email: {{grievance_email}}
+
+We will respond within the period prescribed under the DPDP Rules. If you are not satisfied with our response, you may complain to the Data Protection Board of India.
+
+## 9. Children
+This website is intended for businesses and adults. We do not knowingly collect personal data from children.
+
+## 10. Changes to this policy
+We may update this policy from time to time. The date at the top of this page shows when it was last changed.";"POLICY";"true";"1";"2026-11-11T09:00:00"
+"2";"Cookie Policy";"cookie-policy";"Which cookies and storage this website uses and how to change your choice.";"Cookies are small text files that a website stores in your browser. This page explains which ones we use and how to control them.
+
+## Your choice
+When you first visit, we ask whether you allow optional cookies. Only strictly necessary storage is used until you decide. You can change your choice at any time using **Cookie settings** at the bottom of every page.
+
+## What we use
+| Name | Category | Purpose | Duration |
+| --- | --- | --- | --- |
+| `rivya_consent` (cookie) | Strictly necessary | Remembers your cookie choice | 180 days |
+| `rivya_a11y` (local storage) | Strictly necessary | Remembers your text size and contrast settings, only if you use them | Until you clear browser data |
+| `_ga`, `_ga_*` (cookies) | Analytics (optional) | Set by Google Analytics only if analytics is enabled on this website and you allow it | Up to 2 years |
+
+Our content management system stores a sign-in token in the browser only for authorised staff who log in to the CMS. Nothing is stored for website visitors.
+
+We do not use advertising, profiling or social media tracking cookies.
+
+## Maps
+The map on our Contact page is provided by Google Maps. It loads only when you select **Show map**. Google may then set its own cookies, as described in Google's privacy policy.
+
+## Managing cookies in your browser
+Most browsers let you view, block and delete cookies in their settings. Blocking all cookies may mean we ask for your choice on every visit.
+
+For more about how we handle personal data, see our [Privacy Policy](/privacy-policy).";"POLICY";"true";"2";"2026-11-11T09:00:00"
+"3";"Terms and Conditions";"terms-and-conditions";"Terms governing the use of the {{company_name}} website.";"This website is designed, developed and maintained by {{company_name}}. By using it, you agree to these terms. If you do not agree, please do not use the website.
+
+## Use of content
+Information on this website is provided for general information about our company, services and products. Although we take care to keep it accurate and current, it should not be construed as a statement of law or used for any legal purposes. Please contact us to confirm any information before relying on it.
+
+## Products and services
+Descriptions of services and products on this website do not constitute an offer or a contract. Scope, features, timelines and commercial terms of any engagement are agreed separately in writing.
+
+## Accuracy and availability
+We do not guarantee that the website will always be available or free of errors. We may change, suspend or withdraw any part of the website without notice.
+
+## Links to other websites
+This website may link to websites operated by others for your convenience. We are not responsible for their content or reliability and do not necessarily endorse the views expressed in them. See our [Hyperlinking Policy](/hyperlinking-policy).
+
+## Intellectual property
+The content of this website is protected as described in our [Copyright Policy](/copyright-policy).
+
+## Limitation of liability
+In no event will {{company_name}} be liable for any expense, loss or damage, including indirect or consequential loss or damage, arising from the use of, or loss of use of, data, or arising out of or in connection with the use of this website.
+
+## Governing law
+These terms are governed by the laws of India. Any dispute is subject to the exclusive jurisdiction of the courts at {{jurisdiction_city}}, India.
+
+## Changes
+We may update these terms at any time. Continued use of the website after a change means you accept the updated terms.";"POLICY";"true";"3";"2026-11-11T09:00:00"
+"4";"Copyright Policy";"copyright-policy";"Conditions for reproducing material from the {{company_name}} website.";"Material on this website, including text, design, graphics, product names and logos, is the property of {{company_name}} unless stated otherwise.
+
+You may reproduce material from this website free of charge, provided it is reproduced accurately, it is not used in a derogatory manner or in a misleading context, and the source is prominently acknowledged as ""{{company_name}}"".
+
+Permission to reproduce material does not extend to material identified as the copyright of a third party, or to our name and logo when used to suggest endorsement. Authorisation to reproduce such material must be obtained from the copyright holder concerned.
+
+For permission requests, please write to us at {{email}}.";"POLICY";"true";"4";"2026-11-11T09:00:00"
+"5";"Hyperlinking Policy";"hyperlinking-policy";"Policy on links to and from the {{company_name}} website.";"## Links to external websites
+At some places on this website you will find links to other websites. Links that take you outside this website are marked as opening an external website. We are not responsible for the content or reliability of linked websites, and a link does not imply endorsement. We cannot guarantee that these links will always work.
+
+## Links to this website from other websites
+We do not object to you linking directly to information on this website, and no prior permission is required. However, please inform us of any links so that we can tell you about changes. Our pages must not be loaded into frames on your website; they must open in a new browser window or tab.";"POLICY";"true";"5";"2026-11-11T09:00:00"
+"6";"Disclaimer";"disclaimer";"Disclaimer for the {{company_name}} website.";"The information on this website is provided by {{company_name}} for general information purposes only. While we make every effort to keep it accurate and up to date, we make no representations or warranties of any kind, express or implied, about its completeness, accuracy, reliability or suitability for any purpose.
+
+Screenshots and descriptions of products are for illustration. Actual features may vary by version and configuration.
+
+Any reliance you place on information on this website is strictly at your own risk. {{company_name}} will not be liable for any loss or damage arising from the use of this website.";"POLICY";"true";"6";"2026-11-11T09:00:00"
+"7";"Accessibility Statement";"accessibility-statement";"Our commitment to making this website accessible to everyone.";"{{company_name}} wants everyone to be able to use this website, regardless of device, technology or ability. It has been designed with reference to the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA and the Guidelines for Indian Government Websites and Apps (GIGW) 3.0.
+
+## Accessibility features
+- A **Skip to main content** link at the top of every page.
+- **Text size** controls (A-, A, A+) and a **high contrast** mode in the bar at the top of every page.
+- Full keyboard operation with a clearly visible focus indicator.
+- Headings, landmarks and labels that work with screen readers. See [Screen Reader Access](/screen-reader-access).
+- Text and background colours that meet WCAG contrast requirements.
+- Layouts that adapt to phones, tablets and desktops, and pages that print cleanly.
+- Form errors described in text, not only by colour.
+- Animation kept subtle, and switched off if your device asks for reduced motion.
+
+## Known limitations
+This website is currently available in English only. Some product screenshots are illustrations and have text descriptions.
+
+## Feedback
+If you find any part of this website difficult to use, please tell us through our [contact form](/contact) or by email at {{email}}. Describe the page and the problem, and we will respond and try to fix it.";"HELP";"true";"7";"2026-11-11T09:00:00"
+"8";"Screen Reader Access";"screen-reader-access";"Screen readers you can use to access this website.";"This website can be used with screen readers, which convert on-screen text to speech or braille. Some commonly used screen readers are listed below.
+
+| Screen reader | Platform | Type |
+| --- | --- | --- |
+| [NVDA](https://www.nvaccess.org/) | Windows | Free |
+| Narrator | Windows (built in) | Free |
+| [JAWS](https://www.freedomscientific.com/products/software/jaws/) | Windows | Commercial |
+| VoiceOver | macOS, iOS, iPadOS (built in) | Free |
+| TalkBack | Android (built in) | Free |
+| Orca | Linux | Free |
+
+If you have difficulty using this website with a screen reader, please [contact us](/contact).";"HELP";"true";"8";"2026-11-11T09:00:00"
+"9";"Help";"help";"Help with using and navigating the {{company_name}} website.";"## Finding information
+Use the main menu at the top of every page to go to About Us, Services, Products and Contact Us. You can also use the search box in the top bar, or browse all pages from the [sitemap](/sitemap).
+
+## Changing the text size
+Use the **A-**, **A** and **A+** buttons in the top bar. You can also use your browser zoom: press `Ctrl` and `+` (or `Cmd` and `+` on a Mac) to zoom in, and `Ctrl` and `-` to zoom out.
+
+## High contrast
+Select **High contrast** in the top bar to show the website as light text on a dark background. Select it again to switch back. Your choice is remembered on this device.
+
+## Keyboard navigation
+Press `Tab` to move between links and controls, and `Shift` + `Tab` to move back. The first link on every page skips straight to the main content.
+
+## Supported browsers
+This website works with current versions of Google Chrome, Microsoft Edge, Mozilla Firefox and Apple Safari on desktop and mobile.
+
+## Cookies
+To change your cookie choice, use **Cookie settings** at the bottom of any page. See the [Cookie Policy](/cookie-policy).
+
+## Still need help?
+[Contact us](/contact) or email {{email}}.";"HELP";"true";"9";"2026-11-11T09:00:00"

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Hides the old sample products (Rivya e-Office, Rivya ERP Lite, Rivya HelpDesk) and any Rivya ERP entry.
+        Matched by slug, so it works whatever the row ids are. Rows are unpublished, not deleted,
+        so old enquiries that point to them stay valid. Their sample screenshots are removed.
+    -->
+    <changeSet id="20261116220000-1" author="rivya">
+        <update tableName="product">
+            <column name="published" valueBoolean="false"/>
+            <column name="featured" valueBoolean="false"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <where>slug IN ('rivya-e-office', 'rivya-erp-lite', 'rivya-helpdesk', 'rivya-erp')</where>
+        </update>
+        <delete tableName="product_image">
+            <where>product_id IN (SELECT id FROM product WHERE slug IN ('rivya-e-office', 'rivya-erp-lite', 'rivya-helpdesk', 'rivya-erp'))</where>
+        </delete>
+    </changeSet>
+</databaseChangeLog>

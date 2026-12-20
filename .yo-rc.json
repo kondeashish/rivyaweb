@@ -1,0 +1,25 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "rivyaweb",
+    "buildTool": "maven",
+    "cacheProvider": "caffeine",
+    "clientFramework": "react",
+    "clientTheme": "none",
+    "databaseType": "sql",
+    "devDatabaseType": "postgresql",
+    "enableHibernateCache": true,
+    "enableTranslation": false,
+    "entities": ["SiteSetting", "ServiceOffering", "Product", "ProductImage", "Highlight", "SitePage", "MediaAsset", "Enquiry"],
+    "jhiPrefix": "jhi",
+    "jhipsterVersion": "8.11.0",
+    "jwtSecretKey": "NTE1MzAxYmI0MDhiOWNjMWFjYzc5MzdhNjU5M2QzZmZlOTBjNTFmYTZjMWRmNmJjNzU1OGMwMTQ0NGZlZDAxZGY2ODE0MzFjMzYwYTA4NWQ4Mjk1ZTUwZjg0NDRmZjk1NmFlYzVhN2MxMmQ3NDIyMzA4MzdlOTMxOTVkZmZiMTY=",
+    "lastLiquibaseTimestamp": 1794415284000,
+    "nativeLanguage": "en",
+    "packageName": "com.rivya.web",
+    "prodDatabaseType": "postgresql",
+    "serverPort": "8080",
+    "testFrameworks": []
+  }
+}

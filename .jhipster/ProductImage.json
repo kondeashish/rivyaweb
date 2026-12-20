@@ -1,0 +1,38 @@
+{
+  "annotations": {
+    "changelogDate": "20261111163724"
+  },
+  "applications": ["rivyaweb"],
+  "documentation": "Screenshot or image of a product.",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "image",
+      "fieldType": "ImageBlob",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "altText",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "sortOrder",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "ProductImage",
+  "relationships": [
+    {
+      "otherEntityField": "name",
+      "otherEntityName": "product",
+      "relationshipName": "product",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!-- Removes the "150+ Projects delivered" and "60+ Clients served" stats (an empty value hides a stat). -->
+    <changeSet id="20261116260000-1" author="rivya">
+        <update tableName="site_setting">
+            <column name="setting_value" value=""/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <where>setting_key IN ('stat_1_value', 'stat_3_value')</where>
+        </update>
+    </changeSet>
+</databaseChangeLog>

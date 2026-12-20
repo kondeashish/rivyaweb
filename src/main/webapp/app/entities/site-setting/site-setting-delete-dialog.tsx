@@ -1,0 +1,63 @@
+import React, { useEffect, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Button, Modal, ModalBody, ModalFooter, ModalHeader } from 'reactstrap';
+
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+
+import { useAppDispatch, useAppSelector } from 'app/config/store';
+import { deleteEntity, getEntity } from './site-setting.reducer';
+
+export const SiteSettingDeleteDialog = () => {
+  const dispatch = useAppDispatch();
+  const pageLocation = useLocation();
+  const navigate = useNavigate();
+  const { id } = useParams<'id'>();
+
+  const [loadModal, setLoadModal] = useState(false);
+
+  useEffect(() => {
+    dispatch(getEntity(id));
+    setLoadModal(true);
+  }, []);
+
+  const siteSettingEntity = useAppSelector(state => state.siteSetting.entity);
+  const updateSuccess = useAppSelector(state => state.siteSetting.updateSuccess);
+
+  const handleClose = () => {
+    navigate(`/site-setting${pageLocation.search}`);
+  };
+
+  useEffect(() => {
+    if (updateSuccess && loadModal) {
+      handleClose();
+      setLoadModal(false);
+    }
+  }, [updateSuccess]);
+
+  const confirmDelete = () => {
+    dispatch(deleteEntity(siteSettingEntity.id));
+  };
+
+  return (
+    <Modal isOpen toggle={handleClose}>
+      <ModalHeader toggle={handleClose} data-cy="siteSettingDeleteDialogHeading">
+        Confirm delete operation
+      </ModalHeader>
+      <ModalBody id="rivyawebApp.siteSetting.delete.question">
+        Are you sure you want to delete Site Setting {siteSettingEntity.id}?
+      </ModalBody>
+      <ModalFooter>
+        <Button color="secondary" onClick={handleClose}>
+          <FontAwesomeIcon icon="ban" />
+          &nbsp; Cancel
+        </Button>
+        <Button id="jhi-confirm-delete-siteSetting" data-cy="entityConfirmDeleteButton" color="danger" onClick={confirmDelete}>
+          <FontAwesomeIcon icon="trash" />
+          &nbsp; Delete
+        </Button>
+      </ModalFooter>
+    </Modal>
+  );
+};
+
+export default SiteSettingDeleteDialog;

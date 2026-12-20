@@ -1,0 +1,47 @@
+{
+  "annotations": {
+    "changelogDate": "20261111163824"
+  },
+  "applications": ["rivyaweb"],
+  "documentation": "Short items: key strengths (home), core values and reasons to choose Rivya (about).",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "groupName",
+      "fieldType": "HighlightGroup",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "STRENGTH,VALUE,WHY"
+    },
+    {
+      "fieldName": "title",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "150"
+    },
+    {
+      "fieldName": "body",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "icon",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "40"
+    },
+    {
+      "fieldName": "sortOrder",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "published",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "Highlight",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

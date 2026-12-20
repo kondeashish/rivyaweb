@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity ServiceOffering.
+    -->
+    <changeSet id="20261111163524-1" author="jhipster">
+        <createTable tableName="service_offering" remarks="A service shown on the Services pages. Body is Markdown; offerings are one per line, shown under offeringsTitle (e.g. &quot;Key offerings&quot;).">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="title" type="varchar(160)">
+                <constraints nullable="false" />
+            </column>
+            <column name="slug" type="varchar(120)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_service_offering__slug" />
+            </column>
+            <column name="summary" type="varchar(400)">
+                <constraints nullable="false" />
+            </column>
+            <column name="body" type="${clobType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="offerings" type="${clobType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="offerings_title" type="varchar(80)">
+                <constraints nullable="true" />
+            </column>
+            <column name="icon" type="varchar(40)">
+                <constraints nullable="true" />
+            </column>
+            <column name="meta_description" type="varchar(300)">
+                <constraints nullable="true" />
+            </column>
+            <column name="sort_order" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="published" type="boolean">
+                <constraints nullable="false" />
+            </column>
+            <column name="updated_at" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="service_offering" columnName="updated_at" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20261111163524-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="config/liquibase/fake-data/service_offering.csv"
+                  separator=";"
+                  tableName="service_offering"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="title" type="string"/>
+            <column name="slug" type="string"/>
+            <column name="summary" type="string"/>
+            <column name="body" type="clob"/>
+            <column name="offerings" type="clob"/>
+            <column name="offerings_title" type="string"/>
+            <column name="icon" type="string"/>
+            <column name="meta_description" type="string"/>
+            <column name="sort_order" type="numeric"/>
+            <column name="published" type="boolean"/>
+            <column name="updated_at" type="date"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

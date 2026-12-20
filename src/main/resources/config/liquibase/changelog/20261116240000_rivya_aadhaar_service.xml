@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!-- Restores the "Aadhaar &amp; Identity Management Solutions" service from the original project code, as the 6th service. Matched by slug. -->
+    <changeSet id="20261116240000-1" author="rivya">
+        <sql dbms="postgresql"><![CDATA[
+INSERT INTO service_offering (id, title, slug, summary, body, offerings, offerings_title, icon, meta_description, sort_order, published, updated_at) VALUES (106, 'Aadhaar & Identity Management Solutions', 'aadhaar-identity-management-solutions', 'We support government departments, PSUs, banks, and institutions in setting up and managing Aadhaar enrolment and update centres.', 'We support government departments, PSUs, banks, and institutions in setting up and managing Aadhaar enrolment and update centres.', 'Aadhaar Seva Kendra setup & operations
+Operator & Supervisor training
+EA/Registrar compliance management
+Kit deployment, maintenance & inventory tracking
+Project monitoring & reporting dashboards', 'Key offerings', 'idcard', 'We support government departments, PSUs, banks, and institutions in setting up and managing Aadhaar enrolment and update centres.', 6, true, CURRENT_TIMESTAMP) ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, slug = EXCLUDED.slug, summary = EXCLUDED.summary, body = EXCLUDED.body, offerings = EXCLUDED.offerings, offerings_title = EXCLUDED.offerings_title, icon = EXCLUDED.icon, meta_description = EXCLUDED.meta_description, sort_order = EXCLUDED.sort_order, published = EXCLUDED.published, updated_at = EXCLUDED.updated_at;
+        ]]></sql>
+    </changeSet>
+</databaseChangeLog>

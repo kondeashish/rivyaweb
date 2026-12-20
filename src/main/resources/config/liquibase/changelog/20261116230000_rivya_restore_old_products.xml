@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Restores the product details from the original project code (20261111090000 seed): Rivya e-Office and
+        Rivya HelpDesk, with their descriptions, features, benefits and screenshots. Rivya ERP Lite stays hidden.
+        Matched by slug (insert or update), so it works whatever earlier updates did to these rows.
+        Runs after 20261116220000, which hid the old products.
+    -->
+    <changeSet id="20261116230000-1" author="rivya">
+        <comment>Restore Rivya e-Office and Rivya HelpDesk</comment>
+        <sql dbms="postgresql"><![CDATA[
+INSERT INTO product (id, name, slug, tagline, category, summary, body, features, benefits, icon, meta_description, featured, published, sample_content, sort_order, updated_at) VALUES (120, 'Rivya e-Office', 'rivya-e-office', 'Paperless file movement and approvals for offices', 'Workflow and file management', 'Digitise files, notes and approvals so work moves faster with full tracking and accountability.', '## About Rivya e-Office
+
+Rivya e-Office replaces physical file movement with a secure digital workflow. Staff create, forward and approve files online, while managers see exactly where every file is and how long it has been pending.', 'Digital file creation, noting and forwarding
+Configurable approval workflows
+File tracking with pendency reports
+Document upload with version history
+Role-based access and audit trail
+Dashboards for management review', 'Faster decisions and reduced pendency
+Complete transparency and accountability
+Less paper, printing and storage cost
+Work from any location securely', 'doc', 'Digitise files, notes and approvals so work moves faster with full tracking and accountability.', true, true, false, 3, CURRENT_TIMESTAMP) ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, slug = EXCLUDED.slug, tagline = EXCLUDED.tagline, category = EXCLUDED.category, summary = EXCLUDED.summary, body = EXCLUDED.body, features = EXCLUDED.features, benefits = EXCLUDED.benefits, icon = EXCLUDED.icon, meta_description = EXCLUDED.meta_description, featured = EXCLUDED.featured, published = EXCLUDED.published, sample_content = EXCLUDED.sample_content, sort_order = EXCLUDED.sort_order, updated_at = EXCLUDED.updated_at;
+DELETE FROM product_image WHERE product_id = (SELECT id FROM product WHERE slug = 'rivya-e-office');
+INSERT INTO product (id, name, slug, tagline, category, summary, body, features, benefits, icon, meta_description, featured, published, sample_content, sort_order, updated_at) VALUES (121, 'Rivya HelpDesk', 'rivya-helpdesk', 'Ticketing and service management for support teams', 'Service management', 'Log, assign and resolve support requests on time, with SLA tracking and clear reports.', '## About Rivya HelpDesk
+
+Rivya HelpDesk gives your support team a single place to manage requests from email, phone and web. Tickets are routed automatically, deadlines are tracked, and managers get clear reports on performance.', 'Multi-channel ticket logging
+Automatic assignment and escalation
+SLA tracking and alerts
+Knowledge base for common issues
+Asset and AMC records
+Performance and SLA reports', 'Faster resolution and happier users
+No request gets lost
+Measurable service levels
+Insight to improve your services', 'ops', 'Log, assign and resolve support requests on time, with SLA tracking and clear reports.', true, true, false, 4, CURRENT_TIMESTAMP) ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, slug = EXCLUDED.slug, tagline = EXCLUDED.tagline, category = EXCLUDED.category, summary = EXCLUDED.summary, body = EXCLUDED.body, features = EXCLUDED.features, benefits = EXCLUDED.benefits, icon = EXCLUDED.icon, meta_description = EXCLUDED.meta_description, featured = EXCLUDED.featured, published = EXCLUDED.published, sample_content = EXCLUDED.sample_content, sort_order = EXCLUDED.sort_order, updated_at = EXCLUDED.updated_at;
+DELETE FROM product_image WHERE product_id = (SELECT id FROM product WHERE slug = 'rivya-helpdesk');
+        ]]></sql>
+        <insert tableName="product_image">
+            <column name="id" valueNumeric="130"/>
+            <column name="image" valueBlobFile="../rivya/blob/e-office-1.png"/>
+            <column name="image_content_type" value="image/png"/>
+            <column name="alt_text" value="e-Office dashboard showing pending files and approvals"/>
+            <column name="sort_order" valueNumeric="0"/>
+            <column name="product_id" valueComputed="(SELECT id FROM product WHERE slug = 'rivya-e-office')"/>
+        </insert>
+        <insert tableName="product_image">
+            <column name="id" valueNumeric="131"/>
+            <column name="image" valueBlobFile="../rivya/blob/e-office-2.png"/>
+            <column name="image_content_type" value="image/png"/>
+            <column name="alt_text" value="e-Office file tracking screen"/>
+            <column name="sort_order" valueNumeric="1"/>
+            <column name="product_id" valueComputed="(SELECT id FROM product WHERE slug = 'rivya-e-office')"/>
+        </insert>
+        <insert tableName="product_image">
+            <column name="id" valueNumeric="132"/>
+            <column name="image" valueBlobFile="../rivya/blob/helpdesk-1.png"/>
+            <column name="image_content_type" value="image/png"/>
+            <column name="alt_text" value="HelpDesk ticket queue"/>
+            <column name="sort_order" valueNumeric="0"/>
+            <column name="product_id" valueComputed="(SELECT id FROM product WHERE slug = 'rivya-helpdesk')"/>
+        </insert>
+        <insert tableName="product_image">
+            <column name="id" valueNumeric="133"/>
+            <column name="image" valueBlobFile="../rivya/blob/helpdesk-2.png"/>
+            <column name="image_content_type" value="image/png"/>
+            <column name="alt_text" value="HelpDesk SLA report"/>
+            <column name="sort_order" valueNumeric="1"/>
+            <column name="product_id" valueComputed="(SELECT id FROM product WHERE slug = 'rivya-helpdesk')"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

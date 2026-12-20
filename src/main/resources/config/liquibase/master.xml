@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <property name="now" value="current_timestamp" dbms="postgresql"/>
+    <property name="floatType" value="float4" dbms="postgresql"/>
+    <property name="clobType" value="clob" dbms="postgresql"/>
+    <property name="blobType" value="blob" dbms="postgresql"/>
+    <property name="uuidType" value="uuid" dbms="postgresql"/>
+    <property name="datetimeType" value="datetime" dbms="postgresql"/>
+    <property name="timeType" value="time(6)" dbms="postgresql"/>
+
+    <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261111163424_added_entity_SiteSetting.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261111163524_added_entity_ServiceOffering.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261111163624_added_entity_Product.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261111163724_added_entity_ProductImage.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261111163824_added_entity_Highlight.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261111163924_added_entity_SitePage.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261111164024_added_entity_MediaAsset.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261111164124_added_entity_Enquiry.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20261111163724_added_entity_constraints_ProductImage.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261111164124_added_entity_constraints_Enquiry.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261111090000_seed_rivya_content.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261116090000_rivya_content_v2.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261116210000_rivya_since_2025.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261116220000_rivya_hide_old_products.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261116230000_rivya_restore_old_products.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261116240000_rivya_aadhaar_service.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261116250000_rivya_kalyan_address.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261116260000_rivya_remove_counts.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
+</databaseChangeLog>

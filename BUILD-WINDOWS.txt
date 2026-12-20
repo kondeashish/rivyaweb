@@ -1,0 +1,24 @@
+Rivya - build the production JAR on Windows
+============================================
+This project is already generated from rivya.jdl, with every edit from PATCHES.md
+applied and the website frontend added (lint-clean, builds OK).
+
+1) Unzip this file to  E:\rivyajhipsterfinal\rivyaweb
+
+2) Copy in the Java + Liquibase files from the kit (PowerShell or cmd):
+     cd E:\rivyajhipsterfinal\rivyaweb
+     xcopy ..\rivya-jhipster\overlay\src\main\java      src\main\java      /E /Y
+     xcopy ..\rivya-jhipster\overlay\src\main\resources src\main\resources /E /Y
+     xcopy ..\rivya-jhipster\overlay\src\test\java      src\test\java      /E /Y
+   (Do NOT copy overlay\src\main\webapp again - it is already in place and formatted.)
+
+3) Build the JAR (needs Java 17 or 21 and internet access):
+     mvnw.cmd -Pprod clean package -DskipTests
+   The JAR is created at  target\rivyaweb-0.0.1-SNAPSHOT.jar
+
+4) Run it (PostgreSQL must be running):
+     set SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/rivyaweb
+     set SPRING_DATASOURCE_USERNAME=rivyaweb
+     set SPRING_DATASOURCE_PASSWORD=yourpassword
+     java -jar target\rivyaweb-0.0.1-SNAPSHOT.jar
+   See README.md in the kit for the other production variables.

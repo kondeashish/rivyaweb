@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!--
+        Website content v2 (design and wording from rivya.lovable.app, approved by the owner, 16 Nov 2026).
+        Updates the rows created by 20261111090000_seed_rivya_content.xml IN PLACE, so it works on a
+        database that already has the first content. Runs once. Everything stays editable in the CMS.
+        - Settings: values are inserted or overwritten by key (other keys, e.g. enquiry_email, are untouched).
+        - Services 1-5: rewritten.
+        - Products: id 3 = Rivya Desk, id 2 = Rivya CloudOps, id 1 unpublished (kept for old enquiries). No Rivya ERP.
+        - Product images: one screenshot each for Desk and CloudOps; the old sample screenshots are removed.
+        - Highlights 1-15 (sample) replaced by the new strengths, core values and reasons.
+    -->
+    <changeSet id="20261116090000-1" author="rivya">
+        <comment>Website settings v2</comment>
+        <sql dbms="postgresql"><![CDATA[
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (200, 'company_name', 'Rivya Info Solutions LLP', 'Company', 'Company name', 1, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (201, 'brand_short', 'Rivya', 'Company', 'Short brand name (header)', 2, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (202, 'tagline', 'Quality Solutions. Timely Delivery. Trusted Partnerships.', 'Company', 'Tagline', 3, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (203, 'footer_blurb', 'Software development and IT consultancy for businesses, government organizations and institutions.', 'Company', 'Footer description', 6, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (204, 'address', '4th Floor, Cyber Towers, HITEC City, Hyderabad, Telangana 500081, India', 'Contact', 'Office address', 20, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (205, 'phone', '+91 98765 43210', 'Contact', 'Phone', 21, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (206, 'email', 'info@rivyainfo.com', 'Contact', 'Email', 22, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (207, 'whatsapp_number', '919876543210', 'Contact', 'WhatsApp number (digits only, with country code)', 23, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (208, 'business_hours', 'Mon – Sat, 9:30 AM – 6:30 PM IST', 'Contact', 'Business hours', 24, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (209, 'map_embed_url', 'https://www.google.com/maps?q=Cyber+Towers,+HITEC+City,+Hyderabad&output=embed', 'Contact', 'Google Maps embed URL', 27, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (210, 'map_link', 'https://www.google.com/maps/search/?api=1&query=Cyber+Towers,+HITEC+City,+Hyderabad', 'Contact', 'Google Maps link', 28, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (211, 'jurisdiction_city', 'Hyderabad', 'Legal', 'City for courts (policies)', 42, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (212, 'seo_description', 'Custom software, IT consultancy, AWS cloud infrastructure, ITeS and system integration for businesses, government organizations and institutions.', 'SEO', 'Default meta description', 60, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (213, 'hero_kicker', 'Software · Cloud · IT Consultancy', 'Home', 'Hero: small heading', 10, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (214, 'hero_title', 'Technology that moves your organisation forward.', 'Home', 'Hero: title (last word is highlighted)', 11, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (215, 'hero_text', 'We design, build and run dependable software and cloud infrastructure for businesses, government organizations and institutions.', 'Home', 'Hero: text', 12, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (216, 'hero_button', 'Talk to an expert', 'Home', 'Hero: main button', 13, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (217, 'hero_button_2', 'Explore services', 'Home', 'Hero: second button', 14, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (218, 'stat_1_value', '150+', 'Home', 'Stat 1: number', 15, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (219, 'stat_1_label', 'Projects delivered', 'Home', 'Stat 1: label', 16, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (220, 'stat_2_value', '98%', 'Home', 'Stat 2: number', 17, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (221, 'stat_2_label', 'On-time delivery', 'Home', 'Stat 2: label', 18, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (222, 'stat_3_value', '60+', 'Home', 'Stat 3: number', 19, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (223, 'stat_3_label', 'Clients served', 'Home', 'Stat 3: label', 20, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (224, 'stat_4_value', '24/7', 'Home', 'Stat 4: number', 21, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (225, 'stat_4_label', 'Support coverage', 'Home', 'Stat 4: label', 22, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (226, 'since_year', '2018', 'Home', 'Year founded (badge: Since …)', 23, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (227, 'since_text', 'Delivering with integrity', 'Home', 'Badge text under the year', 24, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (228, 'intro_kicker', 'Who we are', 'Home', 'About block: small heading', 25, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (229, 'intro_title', 'A trusted technology partner for ambitious organisations', 'Home', 'About block: title', 26, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (230, 'intro_text', 'Rivya Info Solutions LLP combines deep software engineering, cloud and IT operations expertise to deliver solutions that are reliable, secure and built to last — on time and within budget.', 'Home', 'About block: text', 27, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (231, 'services_kicker', 'What we do', 'Home', 'Services block: small heading', 28, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (232, 'services_title', 'End-to-end IT services under one roof', 'Home', 'Services block: title', 29, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (233, 'services_lead', 'From strategy to code to cloud to support — a single accountable partner for your technology.', 'Home', 'Services block: text', 30, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (234, 'consult_title', 'Not sure where to start?', 'Home', 'Consultation card: title', 31, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (235, 'consult_text', 'Book a free consultation and we''ll recommend the right approach for your goals.', 'Home', 'Consultation card: text', 32, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (236, 'consult_button', 'Book a consultation', 'Home', 'Consultation card: button', 33, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (237, 'products_kicker', 'Our products', 'Home', 'Products block: small heading', 34, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (238, 'products_title', 'Proprietary platforms, proven in production', 'Home', 'Products block: title', 35, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (239, 'products_lead', 'Ready-to-deploy software products that can be tailored to your organisation.', 'Home', 'Products block: text', 36, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (240, 'serve_kicker', 'Who we serve', 'Home', 'Who we serve: small heading', 37, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (241, 'serve_title', 'Built for business, government and institutions', 'Home', 'Who we serve: title', 38, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (242, 'serve_1_title', 'Businesses & enterprises', 'Home', 'Who we serve 1: title', 39, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (243, 'serve_1_text', 'Scalable platforms and cloud operations that grow with you.', 'Home', 'Who we serve 1: text', 40, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (244, 'serve_2_title', 'Government organizations', 'Home', 'Who we serve 2: title', 41, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (245, 'serve_2_text', 'Secure, compliant e-governance and citizen-service systems.', 'Home', 'Who we serve 2: text', 42, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (246, 'serve_3_title', 'Institutions', 'Home', 'Who we serve 3: title', 43, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (247, 'serve_3_text', 'Digital campuses, records management and administrative automation.', 'Home', 'Who we serve 3: text', 44, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (248, 'cta_title', 'Let''s build something dependable together.', 'Home', 'Call to action: title', 45, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (249, 'cta_text', 'Tell us about your project — we''ll respond within one business day with next steps.', 'Home', 'Call to action: text', 46, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (250, 'cta_button', 'Start a conversation', 'Home', 'Call to action: button', 47, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (251, 'about_kicker', 'About us', 'About', 'Page: small heading', 50, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (252, 'about_title', 'Engineering trust, one project at a time.', 'About', 'Page: title', 51, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (253, 'about_lead', 'Rivya Info Solutions LLP is a software development and IT consultancy firm founded on a simple promise: quality solutions. timely delivery. trusted partnerships.', 'About', 'Page: intro', 52, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (254, 'about_story_kicker', 'Our story', 'About', 'Story: small heading', 53, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (255, 'about_story_title', 'Professional expertise, personal commitment', 'About', 'Story: title', 54, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (256, 'about_intro', 'Since 2018, Rivya has helped organisations of every size turn complex requirements into dependable technology. Our team brings together software engineers, cloud architects, IT operations specialists and business analysts who have delivered projects for private enterprises, government departments and educational institutions.', 'About', 'Story: paragraph 1', 55, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (257, 'about_background', 'We believe great technology is built on clear communication, disciplined execution and honest partnership. That''s why clients return to us — and recommend us.', 'About', 'Story: paragraph 2', 56, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (258, 'vision', 'To be a globally respected technology partner recognised for quality, integrity and timely delivery — empowering organisations to thrive in a digital-first world.', 'About', 'Vision', 57, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (259, 'mission', 'To deliver innovative, secure and cost-effective software and IT solutions through ethical practices, skilled people and a relentless focus on customer success.', 'About', 'Mission', 58, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (260, 'values_kicker', 'Core values', 'About', 'Values: small heading', 59, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (261, 'values_title', 'The principles that guide us', 'About', 'Values: title', 60, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (262, 'values_lead', 'Six values shape how we work with each other and with every client.', 'About', 'Values: text', 61, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (263, 'why_kicker', 'Why choose Rivya', 'About', 'Why us: small heading', 62, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (264, 'why_title', 'What sets us apart', 'About', 'Why us: title', 63, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (265, 'services_page_kicker', 'Our services', 'Services', 'Page: small heading', 70, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (266, 'services_page_title', 'Everything your technology needs — delivered by one team.', 'Services', 'Page: title', 71, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (267, 'services_page_lead', 'Five practice areas, one accountable partner. Choose a single service or combine them into an end-to-end engagement.', 'Services', 'Page: intro', 72, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (268, 'process_kicker', 'How we work', 'Services', 'Process: small heading', 73, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (269, 'process_title', 'A delivery process built for predictability', 'Services', 'Process: title', 74, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (270, 'process_1_title', 'Discover', 'Services', 'Step 1: title', 75, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (271, 'process_1_text', 'Understand goals, users and constraints.', 'Services', 'Step 1: text', 76, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (272, 'process_2_title', 'Design', 'Services', 'Step 2: title', 77, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (273, 'process_2_text', 'Architecture, UX and a clear delivery plan.', 'Services', 'Step 2: text', 78, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (274, 'process_3_title', 'Build', 'Services', 'Step 3: title', 79, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (275, 'process_3_text', 'Agile sprints with demos and QA every step.', 'Services', 'Step 3: text', 80, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (276, 'process_4_title', 'Deploy & support', 'Services', 'Step 4: title', 81, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (277, 'process_4_text', 'Go-live, training, monitoring and AMC.', 'Services', 'Step 4: text', 82, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (278, 'products_page_kicker', 'Our products', 'Products', 'Page: small heading', 85, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (279, 'products_page_title', 'Proprietary software, ready for your organisation.', 'Products', 'Page: title', 86, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (280, 'products_page_lead', 'Configurable platforms built by Rivya engineers — deployable on cloud or on-premise and tailored to your workflows.', 'Products', 'Page: intro', 87, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (281, 'product_enquiry_text', 'Request a live demo, pricing or a tailored proposal. Our product team will reach out within one business day.', 'Products', 'Product page: enquiry text', 88, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (282, 'contact_kicker', 'Contact us', 'Contact', 'Page: small heading', 29, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (283, 'contact_title', 'Let''s talk about your next project.', 'Contact', 'Page: title', 30, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+INSERT INTO site_setting (id, setting_key, setting_value, group_name, label, sort_order, updated_at) VALUES (284, 'contact_text', 'Share a few details and our team will get back to you within one business day.', 'Contact', 'Page: intro', 31, CURRENT_TIMESTAMP) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP;
+        ]]></sql>
+    </changeSet>
+    <changeSet id="20261116090000-2" author="rivya">
+        <comment>Services v2</comment>
+        <update tableName="service_offering">
+            <column name="slug" value="it-consultancy"/>
+            <column name="title" value="IT Consultancy &amp; Digital Transformation"/>
+            <column name="summary" value="Strategy, roadmaps and modernisation that align technology with business outcomes."/>
+            <column name="offerings_title" value="What we offer"/>
+            <column name="icon" value="consult"/>
+            <column name="meta_description" value="IT consultancy and digital transformation: technology roadmaps, process automation, legacy modernisation and e-governance advisory."/>
+            <column name="body"><![CDATA[We assess your current landscape, define a pragmatic technology roadmap and guide you through digital transformation — from process automation to legacy modernisation and e-governance initiatives.]]></column>
+            <column name="offerings"><![CDATA[Technology assessment & roadmap
+Process digitisation & automation
+Legacy system modernisation
+e-Governance advisory]]></column>
+            <column name="sort_order" valueNumeric="1"/>
+            <column name="published" valueBoolean="true"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <where>id = 1</where>
+        </update>
+        <update tableName="service_offering">
+            <column name="slug" value="software-development"/>
+            <column name="title" value="Custom Software &amp; Application Development"/>
+            <column name="summary" value="Web, mobile and enterprise applications engineered for scale and security."/>
+            <column name="offerings_title" value="What we offer"/>
+            <column name="icon" value="code"/>
+            <column name="meta_description" value="Custom web, mobile and enterprise application development, APIs, UI/UX design and QA, delivered in agile sprints."/>
+            <column name="body"><![CDATA[Our engineering teams design and build web portals, mobile apps and enterprise platforms using proven, modern stacks — delivered in agile sprints with transparent milestones.]]></column>
+            <column name="offerings"><![CDATA[Web & mobile applications
+Enterprise portals & ERP modules
+API design & integrations
+UI/UX design & QA testing]]></column>
+            <column name="sort_order" valueNumeric="2"/>
+            <column name="published" valueBoolean="true"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <where>id = 2</where>
+        </update>
+        <update tableName="service_offering">
+            <column name="slug" value="cloud-infrastructure"/>
+            <column name="title" value="Cloud Infrastructure, AWS &amp; Hosting"/>
+            <column name="summary" value="Secure, cost-optimised cloud architecture, migration and managed hosting."/>
+            <column name="offerings_title" value="What we offer"/>
+            <column name="icon" value="cloud"/>
+            <column name="meta_description" value="AWS cloud architecture, migration, managed hosting, DevOps, disaster recovery and cloud cost optimisation."/>
+            <column name="body"><![CDATA[We architect, migrate and operate workloads on AWS and other leading clouds with security, high availability and cost governance built in from day one.]]></column>
+            <column name="offerings"><![CDATA[AWS architecture & migration
+Managed hosting & DevOps
+Backup, DR & high availability
+Cloud cost optimisation]]></column>
+            <column name="sort_order" valueNumeric="3"/>
+            <column name="published" valueBoolean="true"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <where>id = 3</where>
+        </update>
+        <update tableName="service_offering">
+            <column name="slug" value="ites-operations"/>
+            <column name="title" value="IT-Enabled Services (ITeS) &amp; Operations"/>
+            <column name="summary" value="Reliable back-office, data and operations management at scale."/>
+            <column name="offerings_title" value="What we offer"/>
+            <column name="icon" value="ops"/>
+            <column name="meta_description" value="IT-enabled services: data processing and digitisation, back-office operations, helpdesk and SLA-driven process management."/>
+            <column name="body"><![CDATA[From data processing and digitisation to helpdesk and operations management, our ITeS teams keep critical processes running accurately and on schedule.]]></column>
+            <column name="offerings"><![CDATA[Data entry, processing & digitisation
+Back-office operations
+Helpdesk & service desk
+Process & SLA management]]></column>
+            <column name="sort_order" valueNumeric="4"/>
+            <column name="published" valueBoolean="true"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <where>id = 4</where>
+        </update>
+        <update tableName="service_offering">
+            <column name="slug" value="support-integration"/>
+            <column name="title" value="Technical Support &amp; System Integration"/>
+            <column name="summary" value="End-to-end integration, AMC and responsive technical support."/>
+            <column name="offerings_title" value="What we offer"/>
+            <column name="icon" value="support"/>
+            <column name="meta_description" value="System and network integration, annual maintenance contracts, on-site and remote technical support, monitoring and incident response."/>
+            <column name="body"><![CDATA[We integrate hardware, software and networks into a single dependable system, then keep it healthy with proactive monitoring, AMC and multi-tier support.]]></column>
+            <column name="offerings"><![CDATA[System & network integration
+Annual maintenance contracts
+On-site & remote support
+Monitoring & incident response]]></column>
+            <column name="sort_order" valueNumeric="5"/>
+            <column name="published" valueBoolean="true"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <where>id = 5</where>
+        </update>
+    </changeSet>
+    <changeSet id="20261116090000-3" author="rivya">
+        <comment>Products v2: Rivya Desk and Rivya CloudOps (Rivya ERP intentionally not listed)</comment>
+        <update tableName="product">
+            <column name="published" valueBoolean="false"/>
+            <column name="featured" valueBoolean="false"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <where>id = 1</where>
+        </update>
+        <update tableName="product">
+            <column name="name" value="Rivya Desk"/>
+            <column name="slug" value="rivya-desk"/>
+            <column name="tagline" value="Resolve tickets faster with SLA-driven service desk automation."/>
+            <column name="category" value="IT Service Management"/>
+            <column name="summary" value="Rivya Desk is a modern helpdesk and IT service management tool with ticketing, SLA tracking, asset management and a self-service knowledge base for employees and citizens."/>
+            <column name="icon" value="ops"/>
+            <column name="meta_description" value="Resolve tickets faster with SLA-driven service desk automation. Rivya Desk is a modern helpdesk and IT service management tool with ticketing, SLA tracking, asset management and a self-service knowledge base for employees and citizens."/>
+            <column name="body"><![CDATA[## Ideal for
+
+- IT departments
+- Shared service centres
+- Public grievance cells]]></column>
+            <column name="features"><![CDATA[Multi-channel ticketing (email, portal, phone)
+SLA timers, escalations & priorities
+IT asset & inventory tracking
+Self-service knowledge base
+Agent workload & performance reports
+Customer satisfaction surveys]]></column>
+            <column name="benefits"><![CDATA[Higher SLA compliance | Automatic escalations prevent breaches.
+Lower support costs | Self-service deflects routine requests.
+Full visibility | Know the status of every request in real time.]]></column>
+            <column name="featured" valueBoolean="true"/>
+            <column name="published" valueBoolean="true"/>
+            <column name="sample_content" valueBoolean="false"/>
+            <column name="sort_order" valueNumeric="1"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <where>id = 3</where>
+        </update>
+        <update tableName="product">
+            <column name="name" value="Rivya CloudOps"/>
+            <column name="slug" value="rivya-cloudops"/>
+            <column name="tagline" value="See, secure and optimise your entire cloud estate."/>
+            <column name="category" value="Cloud Monitoring &amp; Cost Governance"/>
+            <column name="summary" value="Rivya CloudOps gives infrastructure teams a single view of servers, uptime, alerts and spend across AWS regions — with actionable recommendations to cut cost and improve reliability."/>
+            <column name="icon" value="cloud"/>
+            <column name="meta_description" value="See, secure and optimise your entire cloud estate. Rivya CloudOps gives infrastructure teams a single view of servers, uptime, alerts and spend across AWS regions — with actionable recommendations to cut cost and improve reliability."/>
+            <column name="body"><![CDATA[## Ideal for
+
+- Cloud-first businesses
+- Data centres & MSPs
+- Government cloud projects]]></column>
+            <column name="features"><![CDATA[Multi-region instance inventory
+Uptime, CPU & network monitoring
+Smart alerting & incident timeline
+Cost breakdown & budget alerts
+Rightsizing recommendations
+Compliance & security posture checks]]></column>
+            <column name="benefits"><![CDATA[Reduce cloud spend | Typical savings of 20–35% through rightsizing.
+Prevent downtime | Catch issues before users notice them.
+Governance at scale | Policies and budgets across every account.]]></column>
+            <column name="featured" valueBoolean="true"/>
+            <column name="published" valueBoolean="true"/>
+            <column name="sample_content" valueBoolean="false"/>
+            <column name="sort_order" valueNumeric="2"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <where>id = 2</where>
+        </update>
+        <delete tableName="product_image"><where>id IN (1, 2, 4, 6)</where></delete>
+        <update tableName="product_image">
+            <column name="image" valueBlobFile="../rivya/blob/rivya-desk.jpg"/>
+            <column name="image_content_type" value="image/jpeg"/>
+            <column name="alt_text" value="Rivya Desk dashboard screenshot"/>
+            <column name="sort_order" valueNumeric="0"/>
+            <column name="product_id" valueNumeric="3"/>
+            <where>id = 5</where>
+        </update>
+        <update tableName="product_image">
+            <column name="image" valueBlobFile="../rivya/blob/rivya-cloudops.jpg"/>
+            <column name="image_content_type" value="image/jpeg"/>
+            <column name="alt_text" value="Rivya CloudOps dashboard screenshot"/>
+            <column name="sort_order" valueNumeric="0"/>
+            <column name="product_id" valueNumeric="2"/>
+            <where>id = 3</where>
+        </update>
+    </changeSet>
+    <changeSet id="20261116090000-4" author="rivya">
+        <comment>Highlights v2: strengths (home), core values and reasons to choose Rivya (about)</comment>
+        <delete tableName="highlight"><where>id BETWEEN 1 AND 15</where></delete>
+        <insert tableName="highlight">
+            <column name="id" valueNumeric="101"/>
+            <column name="group_name" value="STRENGTH"/>
+            <column name="title" value="Quality first"/>
+            <column name="body" value="Rigorous engineering standards, code reviews and QA on every release."/>
+            <column name="icon" value="award"/>
+            <column name="sort_order" valueNumeric="1"/>
+            <column name="published" valueBoolean="true"/>
+        </insert>
+        <insert tableName="highlight">
+            <column name="id" valueNumeric="102"/>
+            <column name="group_name" value="STRENGTH"/>
+            <column name="title" value="Timely delivery"/>
+            <column name="body" value="Clear milestones and agile sprints that keep projects on schedule."/>
+            <column name="icon" value="clock"/>
+            <column name="sort_order" valueNumeric="2"/>
+            <column name="published" valueBoolean="true"/>
+        </insert>
+        <insert tableName="highlight">
+            <column name="id" valueNumeric="103"/>
+            <column name="group_name" value="STRENGTH"/>
+            <column name="title" value="Cost-effective"/>
+            <column name="body" value="Right-sized teams and transparent pricing that respect your budget."/>
+            <column name="icon" value="rupee"/>
+            <column name="sort_order" valueNumeric="3"/>
+            <column name="published" valueBoolean="true"/>
+        </insert>
+        <insert tableName="highlight">
+            <column name="id" valueNumeric="104"/>
+            <column name="group_name" value="STRENGTH"/>
+            <column name="title" value="Ethical practices"/>
+            <column name="body" value="Integrity, confidentiality and compliance in every engagement."/>
+            <column name="icon" value="shield"/>
+            <column name="sort_order" valueNumeric="4"/>
+            <column name="published" valueBoolean="true"/>
+        </insert>
+        <insert tableName="highlight">
+            <column name="id" valueNumeric="105"/>
+            <column name="group_name" value="VALUE"/>
+            <column name="title" value="Integrity"/>
+            <column name="body" value="We are honest, transparent and accountable in everything we do."/>
+            <column name="icon" value="scale"/>
+            <column name="sort_order" valueNumeric="5"/>
+            <column name="published" valueBoolean="true"/>
+        </insert>
+        <insert tableName="highlight">
+            <column name="id" valueNumeric="106"/>
+            <column name="group_name" value="VALUE"/>
+            <column name="title" value="Excellence"/>
+            <column name="body" value="We hold ourselves to high standards of quality and craftsmanship."/>
+            <column name="icon" value="star"/>
+            <column name="sort_order" valueNumeric="6"/>
+            <column name="published" valueBoolean="true"/>
+        </insert>
+        <insert tableName="highlight">
+            <column name="id" valueNumeric="107"/>
+            <column name="group_name" value="VALUE"/>
+            <column name="title" value="Commitment"/>
+            <column name="body" value="We honour timelines and stand by the solutions we deliver."/>
+            <column name="icon" value="handshake"/>
+            <column name="sort_order" valueNumeric="7"/>
+            <column name="published" valueBoolean="true"/>
+        </insert>
+        <insert tableName="highlight">
+            <column name="id" valueNumeric="108"/>
+            <column name="group_name" value="VALUE"/>
+            <column name="title" value="Innovation"/>
+            <column name="body" value="We continuously adopt better technologies and smarter ways of working."/>
+            <column name="icon" value="bolt"/>
+            <column name="sort_order" valueNumeric="8"/>
+            <column name="published" valueBoolean="true"/>
+        </insert>
+        <insert tableName="highlight">
+            <column name="id" valueNumeric="109"/>
+            <column name="group_name" value="VALUE"/>
+            <column name="title" value="Customer focus"/>
+            <column name="body" value="Your goals shape our decisions — long-term partnerships over transactions."/>
+            <column name="icon" value="target"/>
+            <column name="sort_order" valueNumeric="9"/>
+            <column name="published" valueBoolean="true"/>
+        </insert>
+        <insert tableName="highlight">
+            <column name="id" valueNumeric="110"/>
+            <column name="group_name" value="VALUE"/>
+            <column name="title" value="Teamwork"/>
+            <column name="body" value="We collaborate openly with each other and with our clients."/>
+            <column name="icon" value="users"/>
+            <column name="sort_order" valueNumeric="10"/>
+            <column name="published" valueBoolean="true"/>
+        </insert>
+        <insert tableName="highlight">
+            <column name="id" valueNumeric="111"/>
+            <column name="group_name" value="WHY"/>
+            <column name="title" value="Uncompromising quality"/>
+            <column name="body" value="Defined QA processes, code reviews and documentation on every engagement."/>
+            <column name="icon" value="award"/>
+            <column name="sort_order" valueNumeric="11"/>
+            <column name="published" valueBoolean="true"/>
+        </insert>
+        <insert tableName="highlight">
+            <column name="id" valueNumeric="112"/>
+            <column name="group_name" value="WHY"/>
+            <column name="title" value="Ethical practices"/>
+            <column name="body" value="Transparent contracts, data confidentiality and compliance with applicable regulations."/>
+            <column name="icon" value="shield"/>
+            <column name="sort_order" valueNumeric="12"/>
+            <column name="published" valueBoolean="true"/>
+        </insert>
+        <insert tableName="highlight">
+            <column name="id" valueNumeric="113"/>
+            <column name="group_name" value="WHY"/>
+            <column name="title" value="Cost-effective delivery"/>
+            <column name="body" value="Lean, skilled teams and flexible engagement models that maximise value."/>
+            <column name="icon" value="rupee"/>
+            <column name="sort_order" valueNumeric="13"/>
+            <column name="published" valueBoolean="true"/>
+        </insert>
+        <insert tableName="highlight">
+            <column name="id" valueNumeric="114"/>
+            <column name="group_name" value="WHY"/>
+            <column name="title" value="Timely delivery"/>
+            <column name="body" value="Milestone-based planning with weekly progress reporting — no surprises."/>
+            <column name="icon" value="clock"/>
+            <column name="sort_order" valueNumeric="14"/>
+            <column name="published" valueBoolean="true"/>
+        </insert>
+        <insert tableName="highlight">
+            <column name="id" valueNumeric="115"/>
+            <column name="group_name" value="WHY"/>
+            <column name="title" value="Experienced team"/>
+            <column name="body" value="Engineers, architects and consultants with cross-industry experience."/>
+            <column name="icon" value="users"/>
+            <column name="sort_order" valueNumeric="15"/>
+            <column name="published" valueBoolean="true"/>
+        </insert>
+        <insert tableName="highlight">
+            <column name="id" valueNumeric="116"/>
+            <column name="group_name" value="WHY"/>
+            <column name="title" value="Long-term partnership"/>
+            <column name="body" value="We stay with you after go-live with support, enhancements and AMC."/>
+            <column name="icon" value="handshake"/>
+            <column name="sort_order" valueNumeric="16"/>
+            <column name="published" valueBoolean="true"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>
